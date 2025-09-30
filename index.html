@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Виртуальная экскурсия — Интересное о математиках</title>
+    <meta
+      name="description"
+      content="Вертикальная прокручиваемая страница — минимально JS, эффектный фон и крупные картинки."
+    />
+
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <div class="bg-shapes" aria-hidden="true">
+      <div class="blob a"></div>
+      <div class="blob b"></div>
+    </div>
+
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo">М</div>
+          <div>
+            <h1>Виртуальная экскурсия — интересное о математиках</h1>
+          </div>
+        </div>
+
+        <div class="button-header">
+          <div>
+            <a class="btn" href="pages/test.html" id="btnTest">Тест</a>
+          </div>
+
+          <div class="cta">
+            <a class="btn" href="#history">История</a>
+          </div>
+
+          <div class="cta">
+            <a class="btn" href="#uchenie">Ученые</a>
+          </div>
+
+          <div class="cta">
+            <a class="btn" href="#discoveries">Открытия</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-main">
+            <h2 class="title">Интересные истории о великих математиках</h2>
+            <p class="lead">
+              Прокручивайте страницу — Короткая визуальная экскурсия по
+              биографиям и идеям математиков.
+            </p>
+            <div class="cta">
+              <a class="btn primary" href="#history">Начать экскурсию</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Новая секция: История математики -->
+        <section id="history">
+          <div class="section-inner reveal">
+            <div class="text-block">
+              <h3 class="section-title">Краткая история математики</h3>
+              <p class="section-sub">
+                От древних табличек и костей до современного развития
+              </p>
+              <p>
+                Началом математики можно считать VI–V вв. до н. э. Об этом
+                свидетельствуют египетские папирусы и клинописные таблички
+                вавилонян, а также артефакты вроде Plimpton 322 (созданная
+                примерно в 1800–1900 гг. до н. э.), где записаны решения задач
+                по арифметике.
+              </p>
+              <p>
+                Примером того, что наши предки увлекались счётом, служит кость
+                из Ишанго (Конго) с выбитыми группами чисел — учёные датируют её
+                возрастом примерно в 18–20 тысяч лет. Самым древним известным
+                инструментом для вычислений называют кость из Лембобо: кость
+                бабуина с выбитыми чёрточками. Её возраст оценивают в ~37 тысяч
+                лет — возможно, это следы простых вычислений.
+              </p>
+              <p>
+                Древние египтяне умели умножать, делить, оперировали дробями,
+                извлекали корни и возводили в степень. В их задачах встречаются
+                решения уравнений, понятия арифметической и геометрической
+                прогрессии; символ «куча» мог обозначать неизвестное, что можно
+                считать прообразом алгебры. Египтяне знали точные формулы для
+                площади прямоугольника, треугольника и трапеции.
+              </p>
+              <p>
+                К началу XX века все известные математические подсчёты могли
+                уместиться примерно в 80 книгах. Сейчас объём математических
+                знаний вырос настолько, что вряд ли поместится в книгах,
+                превышающих эту цифру в сотни раз.
+              </p>
+              <div class="fact">
+                Короткий итог: математика — это древняя и постоянно
+                развивающаяся наука, чьи корни уходят в глубокую древность.
+              </div>
+            </div>
+            <div class="image-card">
+              <img
+                loading="lazy"
+                alt="Исторические артефакты математики"
+                src="https://trendymen.ru/images/article1/132182/attachments/1.jpg"
+              />
+            </div>
+          </div>
+        </section>
+
+        <h1 id="uchenie" style="text-align: center">Ученые</h1>
+
+        <section id="explore">
+          <div class="section-inner reverse reveal">
+            <div class="text-block">
+              <h3 class="section-title">Евклид</h3>
+              <p class="section-sub">300 до н.э. — Отец геометрии</p>
+              <p>
+                Автор «Начал», книга, которая стандартизировала геометрию через
+                аксиомы и доказательства. Его подход задавал стиль
+                математического мышления на века.
+              </p>
+              <div class="fact">
+                Короткий факт: его работа использовалась как основной учебник по
+                геометрии почти 2000 лет.
+              </div>
+            </div>
+            <div class="image-card">
+              <img
+                loading="lazy"
+                alt="Евклид — иллюстрация"
+                src="https://avatars.mds.yandex.net/i?id=19fc69d922eb239fed38063537c5b309aa9dc50d-12501129-images-thumbs&n=13"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-inner reveal">
+            <div class="image-card">
+              <img
+                loading="lazy"
+                alt="Ада Лавлейс — иллюстрация"
+                src="https://habrastorage.org/getpro/habr/upload_files/757/f05/af3/757f05af33a35b1e4e19a5f00ecb0d68.jpg"
+              />
+            </div>
+            <div class="text-block">
+              <h3 class="section-title">Ада Лавлейс</h3>
+              <p class="section-sub">
+                1815—1852 — одна из первых мыслителей о программировании
+              </p>
+              <p>
+                Ада писала заметки о вычислительной машине Бэббиджа — в них были
+                идеи о том, что машины могут быть не просто калькуляторами, но
+                работать с символами и музыкой.
+              </p>
+              <div class="fact">
+                Короткий факт: считают её предтечей программирования благодаря
+                её аналитическим заметкам.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-inner reveal">
+            <div class="text-block">
+              <h3 class="section-title">Леонард Эйлер</h3>
+              <p class="section-sub">
+                1707—1783 — невероятно продуктивный математик
+              </p>
+              <p>
+                Эйлер ввёл привычные обозначения, например e для основания
+                натуральных логарифмов и обозначение функции f(x). Его объём
+                работ огромен и влиял на многие разделы математики.
+              </p>
+              <div class="fact">
+                Короткий факт: опубликовал сотни трудов и дал основу современным
+                обозначениям.
+              </div>
+            </div>
+            <div class="image-card">
+              <img
+                loading="lazy"
+                alt="Леонард Эйлер — иллюстрация"
+                src="https://www.calend.ru/img/content_persons/i7/7205.jpg"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-inner reverse reveal">
+            <div class="image-card">
+              <img
+                loading="lazy"
+                alt="Эмми Нётер — иллюстрация"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDjaOLMZLsOQLZstOVdNqSemnhQ_TvdKMo8w&s"
+              />
+            </div>
+            <div class="text-block">
+              <h3 class="section-title">Эмми Нётер</h3>
+              <p class="section-sub">
+                1882—1935 — связала симметрию и законы сохранения
+              </p>
+              <p>
+                Теорема Нётер объясняет глубокую связь между симметрией
+                физических систем и законами сохранения — это фундамент физики и
+                современной математики.
+              </p>
+              <div class="fact">
+                Короткий факт: её идеи лежат в основе многих физических теорий.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-inner reveal">
+            <div class="text-block">
+              <h3 class="section-title">Карл Фридрих Гаусс</h3>
+              <p class="section-sub">1777—1855 — "король математиков"</p>
+              <p>
+                Гаусс внёс весомый вклад в теорию чисел, статистику, анализ,
+                дифференциальную геометрию и астрономию. Его точность и глубина
+                работ сделали его центральной фигурой в истории математики.
+              </p>
+              <div class="fact">
+                Короткий факт: ранние достижения Гаусса включают доказательство
+                основных теорем теории чисел и метод малых квадратов.
+              </div>
+            </div>
+            <div class="image-card">
+              <img
+                loading="lazy"
+                alt="Карл Фридрих Гаусс — иллюстрация"
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3JuuXZzz93pxWqGrBAuoTStzL7dk9q6-5fQ&s"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-inner reverse reveal">
+            <div class="image-card">
+              <img
+                loading="lazy"
+                alt="Сринівăса Рамануджан — иллюстрация"
+                src="https://inten.ua/wp-content/uploads/2019/05/243641_original.jpg"
+              />
+            </div>
+            <div class="text-block">
+              <h3 class="section-title">Сриниваса Рамануджан</h3>
+              <p class="section-sub">1887—1920 — гений-интуитив</p>
+              <p>
+                Рамануджан работал практически в одиночку, формулируя глубокие
+                результаты по гипергеометрическим рядам, модулярным формам и
+                приближениям. Многие его утверждения позже подтверждали строгими
+                методами.
+              </p>
+              <div class="fact">
+                Короткий факт: его работы содержат множество уникальных формул и
+                констант, часть которых были доказаны уже после его смерти.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="discoveries">
+          <style>
+            .discover-grid {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 16px;
+            }
+            .disc-card {
+              background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.02),
+                transparent
+              );
+              padding: 14px;
+              border-radius: 12px;
+              border: 1px solid rgba(255, 255, 255, 0.03);
+              display: flex;
+              gap: 12px;
+              align-items: flex-start;
+            }
+            .disc-card .thumb {
+              width: 120px;
+              height: 86px;
+              border-radius: 8px;
+              overflow: hidden;
+              flex-shrink: 0;
+            }
+            .disc-card .thumb img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
+            .disc-card h4 {
+              margin: 0 0 6px 0;
+              font-size: 16px;
+            }
+            .disc-card p {
+              margin: 0;
+              color: var(--muted);
+              font-size: 14px;
+            }
+            @media (max-width: 520px) {
+              .discover-grid {
+                grid-template-columns: 1fr;
+              }
+              .disc-card {
+                padding: 12px;
+              }
+              .disc-card .thumb {
+                width: 140px;
+                height: 96px;
+              }
+            }
+          </style>
+
+          <h3 style="margin-top: 0">Великие математические открытия</h3>
+          <p class="section-sub">
+            Краткие заметки о ключевых открытиях, которые сформировали
+            математику.
+          </p>
+
+          <div class="discover-grid reveal">
+            <article class="disc-card">
+              <div class="thumb">
+                <img
+                  loading="lazy"
+                  alt="Пифагор"
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg/330px-Pythagoras_in_the_Roman_Forum%2C_Colosseum.jpg"
+                />
+              </div>
+              <div>
+                <h4>Теорема Пифагора</h4>
+                <p>
+                  Одно из древнейших и наиболее известных открытий геометрии:
+                  связь между сторонами прямоугольного треугольника. Применяется
+                  в архитектуре, навигации и физике.
+                </p>
+              </div>
+            </article>
+
+            <article class="disc-card">
+              <div class="thumb">
+                <img
+                  loading="lazy"
+                  alt="Исчисление"
+                  src="https://obzor.lt/resize/images/news/6/2021_07_06/image025.jpg"
+                />
+              </div>
+              <div>
+                <h4>Математический анализ (исчисление)</h4>
+                <p>
+                  Ньютон и Лейбниц независимо разработали основы
+                  дифференциального и интегрального исчисления — инструмент, без
+                  которого невозможен прогресс в физике и инженерии.
+                </p>
+              </div>
+            </article>
+
+            <article class="disc-card">
+              <div class="thumb">
+                <img
+                  loading="lazy"
+                  alt="Невевклидова геометрия"
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTISvpv-wLnxWdig2Il1Yt_11NT2SKjeAEPKw&s"
+                />
+              </div>
+              <div>
+                <h4>Невевклидова геометрия</h4>
+                <p>
+                  Отказ от пятого постулата Евклида привёл к гиперболической и
+                  эллиптической геометриям — ключ к современному пониманию
+                  пространства и основа общей теории относительности.
+                </p>
+              </div>
+            </article>
+
+            <article class="disc-card">
+              <div class="thumb">
+                <img
+                  loading="lazy"
+                  alt="Теория чисел"
+                  src="https://hrono.ru/biograf/bio_r/riman1866.jpg"
+                />
+              </div>
+              <div>
+                <h4>Теория чисел и распределение простых</h4>
+                <p>
+                  Работы Гаусса, Римана и других заложили фундамент для
+                  понимания простых чисел, криптографии и современных
+                  вычислений. Исследования по-прежнему активно ведутся.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <footer>
+          <div class="footer-inner">
+            <div class="footer-col">
+              <h4>О сайте</h4>
+              <p>
+                Короткая визуальная экскурсия по биографиям и идеям математиков.
+                Предназначен для использования в образовательных видео,
+                презентациях и быстрого ознакомления.
+              </p>
+            </div>
+
+            <div class="footer-col">
+              <h4>Быстрые ссылки</h4>
+              <p><a href="#explore">Начать экскурсию</a></p>
+              <p><a href="#explore">Список математиков</a></p>
+              <p><a href="#">Права и источники</a></p>
+            </div>
+
+            <div class="footer-col">
+              <h4>Контакты</h4>
+              <p>e-mail: <a href="mailto:your@email.com">your@email.com</a></p>
+              <div class="social">
+                <a class="soc" href="#" aria-label="twitter">T</a>
+                <a class="soc" href="#" aria-label="instagram">I</a>
+                <a class="soc" href="#" aria-label="youtube">Y</a>
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: 18px;
+              color: var(--muted);
+              font-size: 13px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              gap: 8px;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              Контент: примеры иллюстраций из Unsplash. Лицензия:
+              <strong>CC BY-SA</strong> (пример).
+            </div>
+            <div>© 2025 Дизайн и сборка — Digital Insight Zone</div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

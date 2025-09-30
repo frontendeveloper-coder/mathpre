@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Тест — Виртуальная экскурсия по математикам</title>
+    <!-- Подключаем тот же CSS, что и на основном сайте -->
+    <link rel="stylesheet" href="/css/index.css" />
+    <style>
+      /* минимальный набор стилей, чтобы тест выглядел прилично */
+      :root {
+        --bg1: #0b1020;
+        --bg2: #07102a;
+        --text: #eaf2ff;
+        --muted: rgba(234, 242, 255, 0.66);
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, Arial;
+        background: linear-gradient(180deg, var(--bg1), var(--bg2));
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #7c3aed, #06b6d4);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #111;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        text-decoration: none;
+        color: var(--text);
+      }
+      main {
+        padding: 20px 0;
+      }
+      .quiz-card {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 18px;
+        border-radius: 12px;
+      }
+      .smallbtn {
+        padding: 8px 12px;
+        border-radius: 8px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+      .result {
+        color: var(--muted);
+        margin-top: 12px;
+      }
+
+      .right {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand {
+        align-items: center;
+        display: flex;
+        gap: 784px;
+        justify-content: space-between;
+      }
+
+      @media (max-width: 520px) {
+        .right {
+          display: flex;
+          gap: 10px;
+          align-items: center;
+        }
+        .brand {
+          align-items: center;
+          display: flex;
+          gap: 10px;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header style="padding: 18px 0">
+        <div class="brand">
+          <div class="right" style="">
+            <div class="logo">М</div>
+            <div>
+              <h1 style="margin: 0; font-size: 18px">Тест: математики</h1>
+            </div>
+          </div>
+          <div>
+            <a class="btn primary" href="index.html">Назад</a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="quiz-card">
+          <div id="quiz"></div>
+          <div
+            style="
+              display: flex;
+              gap: 8px;
+              margin-top: 12px;
+              justify-content: space-around;
+            "
+          >
+            <button id="prevQ" class="smallbtn">◀ Пред.</button>
+            <button id="nextQ" class="smallbtn">След. ▶</button>
+          </div>
+          <div id="result" class="result" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer style="margin-top: 36px; color: var(--muted); font-size: 13px">
+        Тест создан для проверки базовых фактов. Используйте «Назад» чтобы
+        вернуться на экскурсию.
+      </footer>
+    </div>
+
+    <script>
+      const QUESTIONS = [
+        {
+          q: "Кто считается «отцом геометрии»?",
+          options: ["Эйлер", "Евклид", "Гаусс", "Рамануджан"],
+          answer: 1,
+        },
+        {
+          q: "Кто написал «Начала», ставшие основой геометрии?",
+          options: ["Евклид", "Ада Лавлейс", "Гаусс", "Эмми Нётер"],
+          answer: 0,
+        },
+        {
+          q: "Кто предсказал идею программирования для машины Бэббиджа?",
+          options: ["Ада Лавлейс", "Эйлер", "Ньютон", "Рамануджан"],
+          answer: 0,
+        },
+        {
+          q: "Кто ввёл обозначение f(x) для функций?",
+          options: ["Эйлер", "Гаусс", "Евклид", "Пифагор"],
+          answer: 0,
+        },
+        {
+          q: "Кто доказал связь симметрий и законов сохранения?",
+          options: ["Эмми Нётер", "Ада Лавлейс", "Эйлер", "Ньютон"],
+          answer: 0,
+        },
+        {
+          q: "Кого называют «королём математиков»?",
+          options: ["Эйлер", "Гаусс", "Евклид", "Ньютон"],
+          answer: 1,
+        },
+        {
+          q: "Кто был индийским математиком-самоучкой?",
+          options: ["Рамануджан", "Гаусс", "Эйлер", "Архимед"],
+          answer: 0,
+        },
+        {
+          q: "Чьи работы использовались почти 2000 лет как учебник?",
+          options: ["Евклид", "Эйлер", "Гаусс", "Рамануджан"],
+          answer: 0,
+        },
+        {
+          q: "Кто предложил идею, что вычислительные машины могут работать с музыкой и символами?",
+          options: ["Ада Лавлейс", "Эмми Нётер", "Эйлер", "Гаусс"],
+          answer: 0,
+        },
+        {
+          q: "Кто внёс вклад в статистику и метод наименьших квадратов?",
+          options: ["Гаусс", "Рамануджан", "Эйлер", "Ньютон"],
+          answer: 0,
+        },
+        {
+          q: "Кто создал огромное количество формул без формального образования?",
+          options: ["Рамануджан", "Гаусс", "Эйлер", "Евклид"],
+          answer: 0,
+        },
+        {
+          q: "Кто первым предложил системный подход через аксиомы и доказательства?",
+          options: ["Евклид", "Эйлер", "Гаусс", "Архимед"],
+          answer: 0,
+        },
+        {
+          q: "Кто придумал использовать букву e для основания логарифмов?",
+          options: ["Эйлер", "Ньютон", "Гаусс", "Евклид"],
+          answer: 0,
+        },
+        {
+          q: "Кто разработал теорему, важную для физики и современной математики?",
+          options: ["Эмми Нётер", "Гаусс", "Эйлер", "Пифагор"],
+          answer: 0,
+        },
+        {
+          q: "Кто жил в XIX–XX вв. и создал множество формул по интуиции?",
+          options: ["Рамануджан", "Эйлер", "Гаусс", "Лавлейс"],
+          answer: 0,
+        },
+      ];
+
+      let cur = 0;
+      const quizRoot = document.getElementById("quiz");
+      const resultEl = document.getElementById("result");
+      const prevBtn = document.getElementById("prevQ");
+      const nextBtn = document.getElementById("nextQ");
+
+      const answers = Array(QUESTIONS.length).fill(-1);
+
+      function renderQuestion(i) {
+        const item = QUESTIONS[i];
+        quizRoot.innerHTML = `
+    <div class="question" style="font-weight:700;margin-bottom:10px">Вопрос ${
+      i + 1
+    }/${QUESTIONS.length}: ${item.q}</div>
+    <div class="options" style="display:flex;flex-direction:column;gap:8px">
+      ${item.options
+        .map(
+          (opt, idx) => `
+        <label style="display:flex;gap:10px;align-items:center;cursor:pointer;padding:6px;">
+          <input type="radio" name="opt" value="${idx}" ${
+            answers[i] === idx ? "checked" : ""
+          }>
+          <span>${opt}</span>
+        </label>
+      `
+        )
+        .join("")}
+    </div>
+  `;
+        quizRoot.querySelectorAll('input[name="opt"]').forEach((el) => {
+          el.addEventListener("change", (e) => {
+            answers[i] = parseInt(e.target.value, 10);
+          });
+        });
+        updateNavButtons();
+      }
+
+      function updateNavButtons() {
+        prevBtn.disabled = cur === 0;
+        if (cur === QUESTIONS.length - 1) {
+          nextBtn.textContent = "Завершить ▶";
+        } else {
+          nextBtn.textContent = "След. ▶";
+        }
+      }
+
+      function showResult() {
+        let correct = 0;
+        for (let j = 0; j < QUESTIONS.length; j++) {
+          if (answers[j] === QUESTIONS[j].answer) correct++;
+        }
+        const percent = Math.round((correct / QUESTIONS.length) * 100);
+        quizRoot.innerHTML = ""; // убираем вопросы
+        resultEl.innerHTML = `
+    <div style="background:rgba(0,0,0,0.25);padding:16px;border-radius:10px;">
+      <h2 style="margin-top:0">Ваш результат</h2>
+      <p>Правильных ответов: <strong>${correct}</strong> из ${QUESTIONS.length}</p>
+      <p>Процент: <strong>${percent}%</strong></p>
+    </div>
+  `;
+        prevBtn.style.display = "none";
+        nextBtn.style.display = "none";
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (cur > 0) {
+          cur--;
+          renderQuestion(cur);
+        }
+      });
+      nextBtn.addEventListener("click", () => {
+        if (cur < QUESTIONS.length - 1) {
+          cur++;
+          renderQuestion(cur);
+        } else {
+          showResult();
+        }
+      });
+
+      renderQuestion(cur);
+    </script>
+  </body>
+</html>
